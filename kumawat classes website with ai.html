@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kumawat Classes — Classes 6–12 | Bhayandar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --panel: #f4f7fb;
+    --panel-2: #eaf0fb;
+    --accent: #2563eb;
+    --accent-soft: rgba(37,99,235,0.08);
+    --teal: #0ea5a5;
+    --purple: #7c3aed;
+    --orange: #f59e0b;
+    --pink: #ec4899;
+    --ivory: #0f172a;
+    --muted: #64748b;
+    --line: rgba(37,99,235,0.14);
+    --radius: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--ivory);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: 'Fraunces', serif; line-height: 1.15; color: var(--ivory); }
+  .mono { font-family: 'JetBrains Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px;
+  }
+
+  /* ══ NAV ══ */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; }
+  .logo { font-family: 'Fraunces', serif; font-weight: 700; font-size: 21px; letter-spacing: 0.02em; display: flex; align-items: baseline; gap: 6px; }
+  .logo .dot { color: var(--accent); }
+  .nav-links { display: flex; gap: 36px; align-items: center; }
+  .nav-links a { font-weight: 500; font-size: 14px; color: var(--muted); transition: color .25s; letter-spacing: 0.01em; }
+  .nav-links a:hover { color: var(--ivory); }
+  .nav-cta {
+    border: 1px solid var(--accent); color: var(--accent) !important; padding: 9px 22px;
+    border-radius: 2px; font-weight: 600; font-size: 13px; letter-spacing: 0.08em;
+    transition: background .25s, color .25s;
+    text-transform: uppercase;
+  }
+  .nav-cta:hover { background: var(--accent); color: var(--bg) !important; }
+  .nav-toggle { display: none; background: none; border: none; font-size: 24px; color: var(--ivory); cursor: pointer; }
+
+  @media (max-width: 860px) {
+    .nav-links { position: absolute; top: 100%; left: 0; right: 0; background: var(--panel); flex-direction: column; gap: 0; border-bottom: 1px solid var(--line); display: none; }
+    .nav-links.open { display: flex; }
+    .nav-links a, .nav-links .nav-cta { width: 100%; padding: 18px 24px; border: none; border-bottom: 1px solid var(--line); border-radius: 0; text-align: left; }
+    .nav-toggle { display: block; }
+  }
+
+  /* ══ HERO ══ */
+  .hero { position: relative; padding: 110px 24px 90px; overflow: hidden; }
+  .hero-bg-glow {
+    position: absolute; top: -200px; right: -150px; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(59,158,255,0.12), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 760px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+  .eyebrow {
+    font-size: 11px; font-weight: 600; color: var(--accent);
+    display: inline-flex; align-items: center; gap: 12px; margin-bottom: 26px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  .eyebrow::before, .eyebrow::after { content: ""; width: 32px; height: 1px; background: var(--accent); opacity: 0.5; }
+  .hero h1 {
+    font-size: clamp(40px, 6.5vw, 72px); font-weight: 600; letter-spacing: -0.01em;
+    margin-bottom: 26px;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); font-weight: 400; }
+  .hero p.lead {
+    font-size: 18px; color: var(--muted); max-width: 540px; margin: 0 auto 40px;
+  }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-bottom: 64px; }
+  .btn-primary {
+    background: var(--accent); color: var(--bg); padding: 16px 34px;
+    border-radius: 2px; font-weight: 600; font-size: 13px; border: none; cursor: pointer;
+    transition: transform .25s, box-shadow .25s; letter-spacing: 0.1em; text-transform: uppercase;
+    box-shadow: 0 8px 30px -8px rgba(59,158,255,0.45);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 36px -8px rgba(59,158,255,0.55); }
+  .btn-secondary {
+    background: transparent; color: var(--ivory); padding: 16px 34px;
+    border-radius: 2px; font-weight: 600; font-size: 13px; border: 1px solid var(--line);
+    transition: border-color .25s, transform .25s; cursor: pointer;
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .btn-secondary:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+  /* Ledger line motif */
+  .ledger {
+    display: flex; justify-content: center; gap: 56px; flex-wrap: wrap;
+    padding-top: 44px; border-top: 1px solid var(--line); position: relative;
+  }
+  .ledger::before {
+    content: ""; position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+    width: 60px; height: 1px; background: var(--accent);
+  }
+  .ledger-item { text-align: center; }
+  .stat-num { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 600; color: var(--accent); }
+  .stat-label { font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 4px; }
+
+  /* ══ SECTION HEADERS ══ */
+  .section { padding: 100px 24px; }
+  .section-head { max-width: 620px; margin: 0 auto 64px; text-align: center; }
+  .section-head h2 { font-size: clamp(30px, 4vw, 46px); font-weight: 600; margin-top: 18px; }
+  .section-head p { color: var(--muted); margin-top: 18px; font-size: 16px; }
+  .section-alt { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+  /* ══ WHY US ══ */
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .feature-card { background: var(--bg); padding: 40px 36px; }
+  .feature-num { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 12px; font-weight: 500; letter-spacing: 0.1em; margin-bottom: 20px; }
+  .feature-card h3 { font-size: 21px; font-weight: 500; margin-bottom: 12px; }
+  .feature-card p { color: var(--muted); font-size: 15px; }
+
+  @media (max-width: 860px) { .features-grid { grid-template-columns: 1fr; } }
+
+  /* ══ SUBJECTS ══ */
+  .subjects-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .subject-tab { background: var(--panel); padding: 32px 28px; position: relative; }
+  .subject-tab .grade { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); margin-bottom: 14px; letter-spacing: 0.1em; }
+  .subject-tab h4 { font-size: 19px; font-weight: 500; margin-bottom: 8px; }
+  .subject-tab p { font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 900px) { .subjects-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .subjects-grid { grid-template-columns: 1fr; } }
+
+  /* ══ BOOKS ══ */
+  .books-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .book-card {
+    background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s;
+  }
+  .book-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px -16px rgba(37,99,235,0.25); }
+  .book-cover {
+    height: 180px; display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif; font-size: 15px; font-weight: 600; text-align: center;
+    color: #fff; padding: 16px; position: relative;
+  }
+  .book-cover .grade-tag {
+    position: absolute; top: 12px; left: 12px; font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.1em; background: rgba(255,255,255,0.18);
+    padding: 4px 10px; border-radius: 100px; text-transform: uppercase;
+  }
+  .book-info { padding: 20px 22px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .book-info h4 { font-size: 17px; font-weight: 500; }
+  .book-info p { font-size: 13px; color: var(--muted); }
+  .book-price { margin-top: auto; padding-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; color: var(--accent); }
+
+  @media (max-width: 900px) { .books-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .books-grid { grid-template-columns: 1fr; } }
+
+  /* ══ HOW IT WORKS ══ */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
+  .step { position: relative; padding-top: 28px; border-top: 1px solid var(--line); }
+  .step .step-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 16px; }
+  .step h4 { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .step p { font-size: 14px; color: var(--muted); }
+
+  @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; gap: 32px; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+
+  /* ══ RESULTS BAND ══ */
+  .results-band { padding: 90px 24px; text-align: center; position: relative; }
+  .results-band::before {
+    content: ""; position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+    width: 80px; height: 1px; background: var(--accent);
+  }
+  .results-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; max-width: 1000px; margin: 50px auto 0; }
+  .results-grid .stat-num { font-size: 44px; }
+  .results-grid > div:nth-child(2n) .stat-num { color: var(--teal); }
+  @media (max-width: 760px) { .results-grid { grid-template-columns: 1fr 1fr; gap: 48px; } }
+
+  /* ══ TESTIMONIALS ══ */
+  .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .testimonial {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 32px; display: flex; flex-direction: column; gap: 18px;
+  }
+  .testimonial .quote-mark { font-family: 'Fraunces', serif; font-size: 44px; color: var(--accent); line-height: 1; }
+  .testimonial p.text { font-size: 15px; color: var(--muted); flex: 1; }
+  .testimonial .who { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif; font-weight: 700; color: var(--bg); font-size: 15px;
+    background: var(--accent);
+  }
+  .testimonial-grid .testimonial:nth-child(2) .avatar { background: var(--teal); }
+  .who-name { font-weight: 600; font-size: 14px; }
+  .who-meta { font-size: 12px; color: var(--muted); }
+
+  @media (max-width: 860px) { .testimonial-grid { grid-template-columns: 1fr; } }
+
+  /* ══ FAQ ══ */
+  .faq-list { max-width: 760px; margin: 0 auto; }
+  .faq-item { border-bottom: 1px solid var(--line); }
+  .faq-q {
+    width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+    padding: 26px 0; display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Fraunces', serif; font-weight: 500; font-size: 19px; color: var(--ivory);
+  }
+  .faq-icon { font-size: 22px; color: var(--accent); transition: transform .3s; flex-shrink: 0; margin-left: 16px; font-family: 'Inter', sans-serif; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+  .faq-a p { padding-bottom: 26px; color: var(--muted); font-size: 15px; max-width: 620px; }
+  .faq-item.open .faq-a { max-height: 240px; }
+
+  /* ══ CONTACT ══ */
+  .contact-section {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    padding: 72px 48px;
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .contact-section::before {
+    content: ""; position: absolute; right: -100px; top: -100px; width: 320px; height: 320px;
+    border-radius: 50%; background: radial-gradient(circle, var(--accent-soft), transparent 70%);
+  }
+  .contact-section h2 { font-size: clamp(28px, 3.6vw, 40px); margin-bottom: 16px; font-weight: 600; }
+  .contact-section p { color: var(--muted); margin-bottom: 32px; max-width: 440px; font-size: 16px; }
+  .contact-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-outline-light { border: 1px solid var(--line); color: var(--ivory); }
+  .btn-outline-light:hover { border-color: var(--accent); }
+
+  .contact-card {
+    background: var(--bg); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 32px;
+  }
+  .contact-card .ct-row { display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .contact-card .ct-row:last-child { border-bottom: none; }
+  .ct-icon {
+    width: 38px; height: 38px; border-radius: 4px; background: var(--accent-soft); color: var(--accent);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px;
+  }
+  .ct-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .ct-value { font-weight: 600; font-size: 15px; }
+
+  @media (max-width: 860px) { .contact-section { grid-template-columns: 1fr; padding: 44px 28px; } }
+
+  /* ══ FOOTER ══ */
+  footer { padding: 48px 24px; text-align: center; border-top: 1px solid var(--line); }
+  footer p { font-size: 13px; color: var(--muted); }
+  footer .logo { justify-content: center; margin-bottom: 12px; font-size: 19px; }
+
+  /* ══ CHATBOT ══ */
+  #chat-toggle {
+    position: fixed; bottom: 24px; right: 24px; z-index: 200;
+    width: 58px; height: 58px; border-radius: 50%; background: var(--accent);
+    color: var(--bg); border: none; cursor: pointer; font-size: 24px;
+    box-shadow: 0 10px 30px rgba(59,158,255,0.35);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .25s;
+  }
+  #chat-toggle:hover { transform: scale(1.06); }
+  #chat-window {
+    position: fixed; bottom: 94px; right: 24px; z-index: 200;
+    width: 340px; max-width: calc(100vw - 32px); height: 460px;
+    background: var(--panel); border-radius: 14px; border: 1px solid var(--line);
+    box-shadow: 0 24px 60px -20px rgba(0,0,0,0.5);
+    display: none; flex-direction: column; overflow: hidden;
+  }
+  #chat-window.open { display: flex; }
+  #chat-header {
+    background: var(--bg); border-bottom: 1px solid var(--line); padding: 16px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  #chat-header .ch-title { font-family: 'Fraunces', serif; font-weight: 600; font-size: 16px; }
+  #chat-header .ch-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  #chat-close { background: none; border: none; color: var(--muted); font-size: 18px; cursor: pointer; }
+  #chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 85%; padding: 10px 14px; border-radius: 10px; font-size: 14px; line-height: 1.5; }
+  .msg.bot { background: var(--bg); border: 1px solid var(--line); align-self: flex-start; color: var(--ivory); }
+  .msg.user { background: var(--accent); color: var(--bg); align-self: flex-end; }
+  .msg.typing { font-style: italic; color: var(--muted); }
+  #chat-input-row { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); background: var(--panel); }
+  #chat-input {
+    flex: 1; border: 1px solid var(--line); background: var(--bg); color: var(--ivory); border-radius: 100px; padding: 10px 16px;
+    font-size: 14px; font-family: inherit; outline: none;
+  }
+  #chat-input:focus { border-color: var(--accent); }
+  #chat-input::placeholder { color: var(--muted); }
+  #chat-send {
+    background: var(--accent); color: var(--bg); border: none; border-radius: 50%;
+    width: 40px; height: 40px; flex-shrink: 0; cursor: pointer; font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #chat-send:disabled { opacity: 0.5; cursor: default; }
+
+  @media (max-width: 420px) {
+    #chat-window { width: calc(100vw - 32px); height: 60vh; bottom: 86px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ══ ANIMATIONS & EFFECTS ══ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-18px) rotate(4deg); }
+  }
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 8px 30px -8px rgba(59,158,255,0.45); }
+    50% { box-shadow: 0 8px 46px -4px rgba(124,58,237,0.55); }
+  }
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-stagger > * {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal-stagger.in-view > *:nth-child(1) { transition-delay: .05s; }
+  .reveal-stagger.in-view > *:nth-child(2) { transition-delay: .15s; }
+  .reveal-stagger.in-view > *:nth-child(3) { transition-delay: .25s; }
+  .reveal-stagger.in-view > *:nth-child(4) { transition-delay: .35s; }
+  .reveal-stagger.in-view > * {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Colourful gradient text */
+  .grad-text {
+    background: linear-gradient(90deg, var(--accent), var(--teal), var(--purple), var(--pink), var(--accent));
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientShift 8s ease infinite;
+  }
+
+  /* Hero blob shapes */
+  .blob {
+    position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.35;
+    pointer-events: none; z-index: 0;
+    animation: float 9s ease-in-out infinite;
+  }
+  .blob-1 { width: 280px; height: 280px; background: var(--teal); top: 40px; left: -100px; animation-duration: 11s; }
+  .blob-2 { width: 220px; height: 220px; background: var(--purple); bottom: -60px; right: -60px; animation-duration: 13s; animation-delay: -3s; }
+  .blob-3 { width: 180px; height: 180px; background: var(--pink); top: 120px; right: 80px; animation-duration: 10s; animation-delay: -1s; }
+
+  /* Typing cursor for hero */
+  .typed-cursor {
+    display: inline-block; width: 3px; background: var(--accent);
+    animation: blink 0.9s step-end infinite; margin-left: 4px;
+  }
+
+  /* Card hover lift + glow */
+  .feature-card, .subject-tab, .step, .testimonial, .book-card {
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  .feature-card:hover, .subject-tab:hover, .step:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px -18px rgba(37,99,235,0.35);
+    z-index: 2;
+    position: relative;
+  }
+  .testimonial:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 18px 44px -18px rgba(124,58,237,0.3);
+    border-color: var(--purple);
+  }
+
+  /* Subject tab colourful left bar */
+  .subject-tab { border-left: 4px solid var(--accent); }
+  .subjects-grid .subject-tab:nth-child(1) { border-left-color: var(--accent); }
+  .subjects-grid .subject-tab:nth-child(2) { border-left-color: var(--teal); }
+  .subjects-grid .subject-tab:nth-child(3) { border-left-color: var(--purple); }
+  .subjects-grid .subject-tab:nth-child(4) { border-left-color: var(--pink); }
+
+  /* Feature card top accent */
+  .feature-card { border-top: 3px solid transparent; }
+  .features-grid .feature-card:nth-child(1) { border-top-color: var(--accent); }
+  .features-grid .feature-card:nth-child(2) { border-top-color: var(--teal); }
+  .features-grid .feature-card:nth-child(3) { border-top-color: var(--purple); }
+
+  /* Animated gradient button glow */
+  .btn-primary { animation: pulseGlow 3.5s ease-in-out infinite; }
+  .btn-primary:hover { animation: none; }
+
+  /* Stat numbers pop on view */
+  .stat-num { transition: transform .3s ease; }
+  .ledger-item:hover .stat-num, .results-grid > div:hover .stat-num { transform: scale(1.15); }
+
+  /* Shimmer effect on book covers */
+  .book-cover {
+    background-image: linear-gradient(120deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.25) 50%, rgba(255,255,255,0) 70%), var(--cover-bg, none);
+    background-size: 200% 100%, 100% 100%;
+    animation: shimmer 4s linear infinite;
+  }
+
+  /* nav logo dot pulse */
+  .logo .dot { animation: blink 1.6s step-end infinite; }
+
+  /* ══ ADMIN SIDE PANEL ══ */
+  #admin-toggle {
+    position: fixed; bottom: 24px; left: 24px; z-index: 200;
+    width: 50px; height: 50px; border-radius: 50%; background: var(--ivory);
+    color: #fff; border: none; cursor: pointer; font-size: 20px;
+    box-shadow: 0 10px 30px rgba(15,23,42,0.35);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .25s;
+  }
+  #admin-toggle:hover { transform: scale(1.08) rotate(15deg); }
+
+  #admin-overlay {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.45);
+    z-index: 299; display: none;
+  }
+  #admin-overlay.open { display: block; }
+
+  #admin-panel {
+    position: fixed; top: 0; right: -440px; width: 420px; max-width: 92vw; height: 100vh;
+    background: var(--bg); z-index: 300; box-shadow: -20px 0 60px -20px rgba(0,0,0,0.4);
+    transition: right .35s ease; display: flex; flex-direction: column; font-family: 'Inter', sans-serif;
+  }
+  #admin-panel.open { right: 0; }
+  #admin-panel * { box-sizing: border-box; }
+  .ap-header {
+    padding: 18px 20px; border-bottom: 1px solid var(--line); display: flex;
+    align-items: center; justify-content: space-between; flex-shrink: 0;
+  }
+  .ap-header h3 { font-size: 17px; font-weight: 600; font-family: 'Fraunces', serif; }
+  .ap-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--muted); }
+  .ap-body { flex: 1; overflow-y: auto; padding: 18px 20px 100px; }
+
+  /* login */
+  .ap-login { padding: 40px 20px; text-align: center; }
+  .ap-login p { color: var(--muted); font-size: 13px; margin: 8px 0 20px; }
+  .ap-login input {
+    width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px;
+    font-size: 14px; font-family: inherit; margin-bottom: 10px; outline: none; background: var(--bg); color: var(--ivory);
+  }
+  .ap-login input:focus { border-color: var(--accent); }
+  .ap-error { color: #dc2626; font-size: 12px; margin-bottom: 10px; display: none; }
+  .ap-hint { font-size: 11px; color: var(--muted); margin-top: 14px; }
+
+  /* tabs */
+  .ap-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+  .ap-tab-btn {
+    padding: 7px 13px; border-radius: 100px; border: 1px solid var(--line);
+    background: var(--bg); cursor: pointer; font-size: 11px; font-weight: 600; color: var(--muted);
+    transition: all .2s; text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .ap-tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .ap-tab-panel { display: none; }
+  .ap-tab-panel.active { display: block; }
+
+  .ap-card { border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+  .ap-card h4 { font-size: 13px; font-weight: 600; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+  .ap-field { margin-bottom: 12px; }
+  .ap-field label { display: block; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 5px; }
+  .ap-field input, .ap-field textarea {
+    width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 6px;
+    font-size: 13px; font-family: inherit; outline: none; background: var(--bg); color: var(--ivory);
+  }
+  .ap-field input:focus, .ap-field textarea:focus { border-color: var(--accent); }
+  .ap-field textarea { resize: vertical; min-height: 56px; }
+  .ap-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .ap-item { border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-bottom: 10px; position: relative; }
+  .ap-item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .ap-item-head span { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--accent); text-transform: uppercase; }
+
+  .ap-btn { padding: 9px 16px; border-radius: 7px; font-weight: 600; font-size: 12px; border: none; cursor: pointer; transition: transform .15s; }
+  .ap-btn:hover { transform: translateY(-1px); }
+  .ap-btn-primary { background: var(--accent); color: #fff; }
+  .ap-btn-secondary { background: var(--panel-2); color: var(--ivory); border: 1px solid var(--line); }
+  .ap-btn-danger { background: #fff; color: #dc2626; border: 1px solid #dc2626; }
+  .ap-btn-sm { padding: 6px 10px; font-size: 11px; }
+  .ap-empty { text-align: center; color: var(--muted); font-size: 12px; padding: 14px; }
+
+  .ap-swatches { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 6px; }
+  .ap-swatch { width: 26px; height: 26px; border-radius: 6px; cursor: pointer; border: 2px solid transparent; }
+  .ap-swatch.selected { border-color: var(--ivory); }
+
+  .ap-save-bar {
+    position: absolute; bottom: 0; left: 0; right: 0; background: var(--bg);
+    border-top: 1px solid var(--line); padding: 12px 20px; display: flex; gap: 8px; justify-content: space-between; align-items: center;
+  }
+  .ap-status { font-size: 11px; color: var(--muted); }
+
+  .ap-toast {
+    position: fixed; top: 16px; right: 16px; background: #16a34a; color: #fff;
+    padding: 12px 20px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.3); z-index: 400;
+    transform: translateX(420px); transition: transform .35s ease;
+  }
+  .ap-toast.show { transform: translateX(0); }
+
+  @media (max-width: 480px) {
+    #admin-panel { width: 100vw; }
+  }
+
+  /* eyebrow colourful underline accents */
+  .eyebrow::before { background: var(--teal); }
+  .eyebrow::after { background: var(--purple); }
+
+  /* chat toggle gradient pulse */
+  #chat-toggle {
+    background: linear-gradient(135deg, var(--accent), var(--purple), var(--pink));
+    background-size: 200% 200%;
+    animation: gradientShift 6s ease infinite, pulseGlow 3s ease-in-out infinite;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav container">
+    <a href="#top" class="logo">Kumawat<span class="dot">.</span>Classes</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#why">Why Us</a>
+      <a href="#subjects">Subjects</a>
+      <a href="#books">Books</a>
+      <a href="#how">Admission</a>
+      <a href="#faq">FAQs</a>
+      <a href="#contact" class="nav-cta">Enroll Now</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg-glow"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">Classes 6 – 12 · Bhayandar</div>
+    <h1 id="hero-title">An education built on <em class="grad-text">discipline</em>, not shortcuts.</h1>
+    <p class="lead" id="hero-lead">Kumawat Classes has guided students through Maths, Science, and English for over a decade — with small batches, weekly assessments, and the kind of attention every child deserves.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book a Free Demo Class</button>
+      <a href="https://wa.me/919821307631?text=Hi! I'd like to know more about Kumawat Classes." target="_blank" class="btn-secondary" id="hero-whatsapp">WhatsApp Us</a>
+    </div>
+    <div class="ledger">
+      <div class="ledger-item"><div class="stat-num" id="stat-years">12+</div><div class="stat-label">Years Teaching</div></div>
+      <div class="ledger-item"><div class="stat-num" id="stat-students">500+</div><div class="stat-label">Students Guided</div></div>
+      <div class="ledger-item"><div class="stat-num" id="stat-ratio">15:1</div><div class="stat-label">Student Ratio</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:center">Why Parents Choose Us</div>
+      <h2>Teaching that actually sticks.</h2>
+      <p>Three principles guide every batch we run — clarity, accountability, and attention.</p>
+    </div>
+    <div class="features-grid reveal-stagger">
+      <div class="feature-card">
+        <div class="feature-num">01 — Batches</div>
+        <h3>Small group sizes</h3>
+        <p>No crowded halls. Batches are kept small so every student gets doubts cleared in class, not left for later.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">02 — Testing</div>
+        <h3>Weekly tests &amp; tracking</h3>
+        <p>Short weekly tests catch weak topics early. Parents get a monthly progress note — no surprises before exams.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">03 — Support</div>
+        <h3>Doubt-clearing sessions</h3>
+        <p>Extra doubt sessions before exams, at no added cost. Students can ask anything, anytime during class hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="subjects">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:center">Subjects Covered</div>
+      <h2>From basics to board exams.</h2>
+    </div>
+    <div class="subjects-grid reveal-stagger">
+      <div class="subject-tab"><div class="grade">Class 6–8</div><h4>Maths &amp; Science</h4><p>Foundation-building with concept clarity</p></div>
+      <div class="subject-tab"><div class="grade">Class 9–10</div><h4>Maths, Science, English</h4><p>SSC board exam preparation</p></div>
+      <div class="subject-tab"><div class="grade">Class 11–12</div><h4>Physics, Chemistry, Maths</h4><p>HSC syllabus, numericals &amp; theory</p></div>
+      <div class="subject-tab"><div class="grade">All Classes</div><h4>English Grammar</h4><p>Writing, comprehension &amp; speaking</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="books">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:center">Study Material</div>
+      <h2>Books &amp; notes available in-house.</h2>
+      <p>Curated study material and reference books for every class — available for purchase at the centre, no need to run around.</p>
+      <p style="margin-top:14px; font-weight:600; color:var(--accent);">📖 Students can view or buy these notes &amp; books directly at the centre.</p>
+    </div>
+    <div class="books-grid reveal-stagger" id="books-grid">
+      <div class="book-card">
+        <div class="book-cover" style="background:linear-gradient(145deg,#2563eb,#1e40af)">
+          <div class="grade-tag">Class 6–8</div>
+          Maths &amp; Science<br>Workbook Set
+        </div>
+        <div class="book-info">
+          <h4>Foundation Workbook</h4>
+          <p>Practice sets &amp; concept notes for Classes 6–8</p>
+          <div class="book-price">₹250 / set</div>
+        </div>
+      </div>
+      <div class="book-card">
+        <div class="book-cover" style="background:linear-gradient(145deg,#0ea5a5,#0b7d7d)">
+          <div class="grade-tag">Class 9–10</div>
+          SSC Maths &amp;<br>Science Guide
+        </div>
+        <div class="book-info">
+          <h4>SSC Board Guide</h4>
+          <p>Solved board papers, formula sheets &amp; tests</p>
+          <div class="book-price">₹350 / subject</div>
+        </div>
+      </div>
+      <div class="book-card">
+        <div class="book-cover" style="background:linear-gradient(145deg,#7c3aed,#5b21b6)">
+          <div class="grade-tag">Class 11–12</div>
+          PCM Numericals<br>Practice Book
+        </div>
+        <div class="book-info">
+          <h4>HSC PCM Practice Book</h4>
+          <p>Chapter-wise numericals with solutions</p>
+          <div class="book-price">₹450 / subject</div>
+        </div>
+      </div>
+      <div class="book-card">
+        <div class="book-cover" style="background:linear-gradient(145deg,#f59e0b,#b45309)">
+          <div class="grade-tag">All Classes</div>
+          English Grammar<br>&amp; Writing Notes
+        </div>
+        <div class="book-info">
+          <h4>Grammar &amp; Writing Notes</h4>
+          <p>Grammar rules, essays &amp; comprehension practice</p>
+          <div class="book-price">₹200 / set</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:48px">
+      <a href="https://wa.me/919821307631?text=Hi! I'd like to know more about the books and study material available." target="_blank" class="btn-primary">Ask About Books</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:center">Getting Started</div>
+      <h2>Admission in four steps.</h2>
+    </div>
+    <div class="steps reveal-stagger">
+      <div class="step"><div class="step-num">01 — Enquire</div><h4>Send an enquiry</h4><p>Message us on WhatsApp with your child's class and the subjects needed.</p></div>
+      <div class="step"><div class="step-num">02 — Demo</div><h4>Free demo class</h4><p>Attend one class for free to see our teaching style before deciding anything.</p></div>
+      <div class="step"><div class="step-num">03 — Choose</div><h4>Pick a batch</h4><p>Choose a timing that fits — morning, evening, or weekend batches available.</p></div>
+      <div class="step"><div class="step-num">04 — Begin</div><h4>Start classes</h4><p>Get your books, timetable, and join in. First test usually within 2 weeks.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="results-band" id="results">
+  <div class="eyebrow" style="justify-content:center">Track Record</div>
+  <h2 style="margin-top:18px">A decade of measurable results.</h2>
+  <div class="results-grid reveal-stagger">
+    <div><div class="stat-num">92%</div><div class="stat-label">Score 75%+</div></div>
+    <div><div class="stat-num">12</div><div class="stat-label">Years in Bhayandar</div></div>
+    <div><div class="stat-num">500+</div><div class="stat-label">Students Taught</div></div>
+    <div><div class="stat-num">4.8/5</div><div class="stat-label">Parent Rating</div></div>
+  </div>
+</section>
+
+<section class="section" id="parents">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:center">What Parents Say</div>
+      <h2>Real feedback, real families.</h2>
+    </div>
+    <div class="testimonial-grid reveal-stagger" id="testimonial-grid">
+      <div class="testimonial">
+        <div class="quote-mark">"</div>
+        <p class="text">My son's Maths marks went from 58 to 81 in one term. The weekly tests really helped him keep up instead of cramming before exams.</p>
+        <div class="who">
+          <div class="avatar">R</div>
+          <div><div class="who-name">Rekha Sharma</div><div class="who-meta">Parent, Class 9 student</div></div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="quote-mark">"</div>
+        <p class="text">Small batch size made a big difference. My daughter was shy to ask questions in school but opens up here. Teachers actually know each student.</p>
+        <div class="who">
+          <div class="avatar">A</div>
+          <div><div class="who-name">Anil Patil</div><div class="who-meta">Parent, Class 7 student</div></div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="quote-mark">"</div>
+        <p class="text">The doubt sessions before boards were a lifesaver. My son felt much more confident walking into his Physics exam after those extra classes.</p>
+        <div class="who">
+          <div class="avatar">S</div>
+          <div><div class="who-name">Suresh Kumawat</div><div class="who-meta">Parent, Class 12 student</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:center">Common Questions</div>
+      <h2>Frequently asked questions.</h2>
+    </div>
+    <div class="faq-list" id="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">What is the batch size? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>We keep batches small — typically 12 to 18 students — so every child gets individual attention and doubt-clearing during class.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you offer a free demo class? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Yes. New students can attend one full class free of charge before enrolling, so you can see our teaching style firsthand.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Which boards do you cover? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>We primarily follow the SSC and HSC (Maharashtra State Board) syllabus, with concepts taught in a way that also supports CBSE students.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How do you track student progress? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Short weekly tests are held for every subject, and parents receive a monthly update on attendance, test scores, and areas to improve.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What are the timings for batches? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>We run morning, evening, and weekend batches across different classes. Message us your child's class and we'll share the exact timetable.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="contact-section reveal">
+    <div>
+      <div class="eyebrow">Get In Touch</div>
+      <h2>Ready to see the difference?</h2>
+      <p>Book a free demo class for your child, or message us directly on WhatsApp — we usually reply within a few hours.</p>
+      <div class="contact-actions">
+        <a href="https://wa.me/919821307631?text=Hi! I'd like to book a free demo class at Kumawat Classes." target="_blank" class="btn-primary" id="contact-whatsapp">WhatsApp Us</a>
+        <a href="tel:+919821307631" class="btn-secondary btn-outline-light" id="contact-call">Call Now</a>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="ct-row">
+        <div class="ct-icon">📞</div>
+        <div><div class="ct-label">Phone / WhatsApp</div><div class="ct-value" id="ct-phone">+91 98213 07631</div></div>
+      </div>
+      <div class="ct-row">
+        <div class="ct-icon">🕐</div>
+        <div><div class="ct-label">Class Hours</div><div class="ct-value" id="ct-hours">Mon–Sat, 4:00 PM – 9:00 PM</div></div>
+      </div>
+      <div class="ct-row">
+        <div class="ct-icon">📍</div>
+        <div><div class="ct-label">Location</div><div class="ct-value" id="ct-location">Bhayandar, Mumbai</div></div>
+      </div>
+      <div class="ct-row">
+        <div class="ct-icon">🎓</div>
+        <div><div class="ct-label">Classes Offered</div><div class="ct-value" id="ct-classes">Std 6 to 12 — All subjects</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">Kumawat<span class="dot">.</span>Classes</div>
+  <p>© 2026 Kumawat Classes, Bhayandar. All rights reserved.</p>
+</footer>
+
+<!-- ══ CHATBOT ══ -->
+<button id="chat-toggle" aria-label="Open chat">💬</button>
+<div id="chat-window">
+  <div id="chat-header">
+    <div>
+      <div class="ch-title">Kumawat Classes</div>
+      <div class="ch-sub">Ask about batches, fees, timings</div>
+    </div>
+    <button id="chat-close" aria-label="Close chat">✕</button>
+  </div>
+  <div id="chat-messages"></div>
+  <div id="chat-input-row">
+    <input id="chat-input" type="text" placeholder="Type your question..." autocomplete="off">
+    <button id="chat-send" aria-label="Send">➤</button>
+  </div>
+</div>
+
+<!-- ══ ADMIN SIDE PANEL ══ -->
+<button id="admin-toggle" aria-label="Open admin panel">⚙️</button>
+<div id="admin-overlay"></div>
+<div id="admin-panel">
+  <div class="ap-header">
+    <h3>Admin Panel</h3>
+    <button class="ap-close" id="ap-close" aria-label="Close">✕</button>
+  </div>
+  <div class="ap-body">
+
+    <!-- LOGIN -->
+    <div class="ap-login" id="ap-login">
+      <h3>🔒 Login Required</h3>
+      <p>Enter admin password to edit site content</p>
+      <div class="ap-error" id="ap-login-error">Incorrect password. Try again.</div>
+      <input type="password" id="ap-pass" placeholder="Password">
+      <button class="ap-btn ap-btn-primary" style="width:100%" onclick="apLogin()">Login</button>
+      <div class="ap-hint">Default password: <strong>kumawat123</strong></div>
+    </div>
+
+    <!-- MAIN ADMIN UI -->
+    <div id="ap-main" style="display:none">
+      <div class="ap-tabs">
+        <button class="ap-tab-btn active" data-tab="hero">Hero</button>
+        <button class="ap-tab-btn" data-tab="books">Books</button>
+        <button class="ap-tab-btn" data-tab="testimonials">Reviews</button>
+        <button class="ap-tab-btn" data-tab="faqs">FAQs</button>
+        <button class="ap-tab-btn" data-tab="contact">Contact</button>
+        <button class="ap-tab-btn" data-tab="settings">Settings</button>
+      </div>
+
+      <!-- HERO -->
+      <div class="ap-tab-panel active" id="ap-tab-hero">
+        <div class="ap-card">
+          <h4>Hero Section</h4>
+          <div class="ap-field"><label>Headline (HTML allowed)</label><textarea id="ap-hero-title"></textarea></div>
+          <div class="ap-field"><label>Sub-text</label><textarea id="ap-hero-lead"></textarea></div>
+        </div>
+        <div class="ap-card">
+          <h4>Ledger Stats</h4>
+          <div class="ap-row2">
+            <div class="ap-field"><label>Years</label><input id="ap-stat-years"></div>
+            <div class="ap-field"><label>Students</label><input id="ap-stat-students"></div>
+          </div>
+          <div class="ap-field"><label>Student Ratio</label><input id="ap-stat-ratio"></div>
+        </div>
+      </div>
+
+      <!-- BOOKS -->
+      <div class="ap-tab-panel" id="ap-tab-books">
+        <div id="ap-books-list"></div>
+        <button class="ap-btn ap-btn-secondary" style="width:100%" onclick="apAddBook()">+ Add Book</button>
+      </div>
+
+      <!-- TESTIMONIALS -->
+      <div class="ap-tab-panel" id="ap-tab-testimonials">
+        <div id="ap-testimonials-list"></div>
+        <button class="ap-btn ap-btn-secondary" style="width:100%" onclick="apAddTestimonial()">+ Add Review</button>
+      </div>
+
+      <!-- FAQS -->
+      <div class="ap-tab-panel" id="ap-tab-faqs">
+        <div id="ap-faqs-list"></div>
+        <button class="ap-btn ap-btn-secondary" style="width:100%" onclick="apAddFaq()">+ Add FAQ</button>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="ap-tab-panel" id="ap-tab-contact">
+        <div class="ap-card">
+          <h4>Contact Details</h4>
+          <div class="ap-field"><label>WhatsApp / Phone (digits only, e.g. 919821307631)</label><input id="ap-contact-whatsapp"></div>
+          <div class="ap-field"><label>Displayed Phone</label><input id="ap-ct-phone"></div>
+          <div class="ap-field"><label>Class Hours</label><input id="ap-ct-hours"></div>
+          <div class="ap-field"><label>Location</label><input id="ap-ct-location"></div>
+          <div class="ap-field"><label>Classes Offered</label><input id="ap-ct-classes"></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="ap-tab-panel" id="ap-tab-settings">
+        <div class="ap-card">
+          <h4>Change Password</h4>
+          <div class="ap-field"><label>New Password</label><input type="password" id="ap-new-pass"></div>
+          <div class="ap-field"><label>Confirm Password</label><input type="password" id="ap-confirm-pass"></div>
+          <button class="ap-btn ap-btn-primary ap-btn-sm" onclick="apChangePassword()">Update Password</button>
+          <span id="ap-pass-msg" style="margin-left:8px; font-size:12px;"></span>
+        </div>
+        <div class="ap-card">
+          <h4>Backup</h4>
+          <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Export/import all website content as a JSON file.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="ap-btn ap-btn-secondary ap-btn-sm" onclick="apExportData()">Export</button>
+            <button class="ap-btn ap-btn-secondary ap-btn-sm" onclick="document.getElementById('ap-import-file').click()">Import</button>
+            <input type="file" id="ap-import-file" accept=".json" style="display:none">
+          </div>
+        </div>
+        <div class="ap-card">
+          <h4>Danger Zone</h4>
+          <button class="ap-btn ap-btn-danger ap-btn-sm" onclick="apResetAll()">Reset All Content</button>
+          <button class="ap-btn ap-btn-secondary ap-btn-sm" onclick="apLogout()">Logout</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="ap-save-bar" id="ap-save-bar" style="display:none">
+    <span class="ap-status" id="ap-status"></span>
+    <button class="ap-btn ap-btn-primary" onclick="apSaveAll()">💾 Save & Apply</button>
+  </div>
+</div>
+
+<div class="ap-toast" id="ap-toast"></div>
+
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  /* ══ SCROLL REVEAL ══ */
+  const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  const chatToggle = document.getElementById('chat-toggle');
+  const chatWindow = document.getElementById('chat-window');
+  const chatClose = document.getElementById('chat-close');
+  const chatMessages = document.getElementById('chat-messages');
+  const chatInput = document.getElementById('chat-input');
+  const chatSend = document.getElementById('chat-send');
+  let history = [];
+  let opened = false;
+
+  function addMsg(role, text) {
+    const div = document.createElement('div');
+    div.className = 'msg ' + (role === 'user' ? 'user' : 'bot');
+    div.textContent = text;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    return div;
+  }
+
+  chatToggle.addEventListener('click', () => {
+    chatWindow.classList.toggle('open');
+    if (!opened) {
+      opened = true;
+      addMsg('bot', "Hi! 👋 I'm here to help with questions about Kumawat Classes — batches, subjects, timings, or fees. What would you like to know?");
+    }
+  });
+  chatClose.addEventListener('click', () => chatWindow.classList.remove('open'));
+
+  async function sendMessage() {
+    const text = chatInput.value.trim();
+    if (!text) return;
+    addMsg('user', text);
+    history.push({ role: 'user', content: text });
+    chatInput.value = '';
+    chatSend.disabled = true;
+
+    const typing = document.createElement('div');
+    typing.className = 'msg bot typing';
+    typing.textContent = 'Typing...';
+    chatMessages.appendChild(typing);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: history })
+      });
+      const data = await res.json();
+      typing.remove();
+      if (!res.ok) throw new Error(data.error || 'Error');
+      addMsg('bot', data.reply);
+      history.push({ role: 'assistant', content: data.reply });
+    } catch (err) {
+      typing.remove();
+      addMsg('bot', "Sorry, I'm having trouble connecting right now. Please WhatsApp us at +91 98213 07631 for a quick reply.");
+    } finally {
+      chatSend.disabled = false;
+    }
+  }
+
+  chatSend.addEventListener('click', sendMessage);
+  chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendMessage(); });
+
+  /* ══ ADMIN: APPLY DATA TO LIVE PAGE ══ */
+  const STORE_KEY = 'kumawat_site_data';
+  const PASS_KEY = 'kumawat_admin_pass';
+  const COLOR_PRESETS = [
+    { name: 'Blue', value: 'linear-gradient(145deg,#2563eb,#1e40af)' },
+    { name: 'Teal', value: 'linear-gradient(145deg,#0ea5a5,#0b7d7d)' },
+    { name: 'Purple', value: 'linear-gradient(145deg,#7c3aed,#5b21b6)' },
+    { name: 'Orange', value: 'linear-gradient(145deg,#f59e0b,#b45309)' },
+    { name: 'Pink', value: 'linear-gradient(145deg,#ec4899,#9d174d)' },
+    { name: 'Green', value: 'linear-gradient(145deg,#16a34a,#14532d)' }
+  ];
+  const DEFAULTS = {
+    hero: {
+      title: 'An education built on <em class="grad-text">discipline</em>, not shortcuts.',
+      lead: "Kumawat Classes has guided students through Maths, Science, and English for over a decade — with small batches, weekly assessments, and the kind of attention every child deserves."
+    },
+    stats: { years: '12+', students: '500+', ratio: '15:1' },
+    books: [
+      { grade: 'Class 6–8', coverText: 'Maths & Science\nWorkbook Set', title: 'Foundation Workbook', desc: 'Practice sets & concept notes for Classes 6–8', price: '₹250 / set', color: COLOR_PRESETS[0].value },
+      { grade: 'Class 9–10', coverText: 'SSC Maths &\nScience Guide', title: 'SSC Board Guide', desc: 'Solved board papers, formula sheets & tests', price: '₹350 / subject', color: COLOR_PRESETS[1].value },
+      { grade: 'Class 11–12', coverText: 'PCM Numericals\nPractice Book', title: 'HSC PCM Practice Book', desc: 'Chapter-wise numericals with solutions', price: '₹450 / subject', color: COLOR_PRESETS[2].value },
+      { grade: 'All Classes', coverText: 'English Grammar\n& Writing Notes', title: 'Grammar & Writing Notes', desc: 'Grammar rules, essays & comprehension practice', price: '₹200 / set', color: COLOR_PRESETS[3].value }
+    ],
+    testimonials: [
+      { name: 'Rekha Sharma', meta: 'Parent, Class 9 student', text: "My son's Maths marks went from 58 to 81 in one term. The weekly tests really helped him keep up instead of cramming before exams." },
+      { name: 'Anil Patil', meta: 'Parent, Class 7 student', text: "Small batch size made a big difference. My daughter was shy to ask questions in school but opens up here. Teachers actually know each student." },
+      { name: 'Suresh Kumawat', meta: 'Parent, Class 12 student', text: "The doubt sessions before boards were a lifesaver. My son felt much more confident walking into his Physics exam after those extra classes." }
+    ],
+    faqs: [
+      { q: 'What is the batch size?', a: 'We keep batches small — typically 12 to 18 students — so every child gets individual attention and doubt-clearing during class.' },
+      { q: 'Do you offer a free demo class?', a: 'Yes. New students can attend one full class free of charge before enrolling, so you can see our teaching style firsthand.' },
+      { q: 'Which boards do you cover?', a: 'We primarily follow the SSC and HSC (Maharashtra State Board) syllabus, with concepts taught in a way that also supports CBSE students.' },
+      { q: 'How do you track student progress?', a: 'Short weekly tests are held for every subject, and parents receive a monthly update on attendance, test scores, and areas to improve.' },
+      { q: 'What are the timings for batches?', a: "We run morning, evening, and weekend batches across different classes. Message us your child's class and we'll share the exact timetable." }
+    ],
+    contact: { whatsappNumber: '919821307631', phone: '+91 98213 07631', hours: 'Mon–Sat, 4:00 PM – 9:00 PM', location: 'Bhayandar, Mumbai', classes: 'Std 6 to 12 — All subjects' }
+  };
+
+  function loadSiteData() {
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(STORE_KEY)); } catch (e) { saved = null; }
+    const data = JSON.parse(JSON.stringify(DEFAULTS));
+    if (saved) {
+      data.hero = Object.assign({}, DEFAULTS.hero, saved.hero || {});
+      data.stats = Object.assign({}, DEFAULTS.stats, saved.stats || {});
+      data.contact = Object.assign({}, DEFAULTS.contact, saved.contact || {});
+      if (saved.books && saved.books.length) data.books = saved.books;
+      if (saved.testimonials && saved.testimonials.length) data.testimonials = saved.testimonials;
+      if (saved.faqs && saved.faqs.length) data.faqs = saved.faqs;
+    }
+    return data;
+  }
+
+  function applyDataToPage(data) {
+    const setText = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.textContent = val; };
+    const setHTML = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.innerHTML = val; };
+
+    setHTML('hero-title', data.hero.title);
+    setText('hero-lead', data.hero.lead);
+    setText('stat-years', data.stats.years);
+    setText('stat-students', data.stats.students);
+    setText('stat-ratio', data.stats.ratio);
+    setText('ct-phone', data.contact.phone);
+    setText('ct-hours', data.contact.hours);
+    setText('ct-location', data.contact.location);
+    setText('ct-classes', data.contact.classes);
+
+    if (data.contact.whatsappNumber) {
+      const num = data.contact.whatsappNumber.replace(/[^0-9]/g, '');
+      document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a => {
+        const msgMatch = a.href.match(/text=(.*)$/);
+        a.href = 'https://wa.me/' + num + (msgMatch ? '?text=' + msgMatch[1] : '');
+      });
+      document.querySelectorAll('a[href^="tel:"]').forEach(a => { a.href = 'tel:+' + num; });
+    }
+
+    const booksGrid = document.getElementById('books-grid');
+    if (booksGrid && data.books.length) {
+      booksGrid.innerHTML = data.books.map(b => `
+        <div class="book-card">
+          <div class="book-cover" style="background:${b.color || COLOR_PRESETS[0].value}">
+            <div class="grade-tag">${b.grade || ''}</div>
+            ${(b.coverText || '').replace(/\n/g, '<br>')}
+          </div>
+          <div class="book-info">
+            <h4>${b.title || ''}</h4>
+            <p>${b.desc || ''}</p>
+            <div class="book-price">${b.price || ''}</div>
+          </div>
+        </div>`).join('');
+    }
+
+    const tGrid = document.getElementById('testimonial-grid');
+    if (tGrid && data.testimonials.length) {
+      tGrid.innerHTML = data.testimonials.map(t => `
+        <div class="testimonial">
+          <div class="quote-mark">"</div>
+          <p class="text">${t.text || ''}</p>
+          <div class="who">
+            <div class="avatar">${(t.name || '?').charAt(0)}</div>
+            <div><div class="who-name">${t.name || ''}</div><div class="who-meta">${t.meta || ''}</div></div>
+          </div>
+        </div>`).join('');
+    }
+
+    const faqList = document.getElementById('faq-list');
+    if (faqList && data.faqs.length) {
+      faqList.innerHTML = data.faqs.map(f => `
+        <div class="faq-item">
+          <button class="faq-q">${f.q || ''} <span class="faq-icon">+</span></button>
+          <div class="faq-a"><p>${f.a || ''}</p></div>
+        </div>`).join('');
+      faqList.querySelectorAll('.faq-item').forEach(item => {
+        item.querySelector('.faq-q').addEventListener('click', () => {
+          const isOpen = item.classList.contains('open');
+          faqList.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+          if (!isOpen) item.classList.add('open');
+        });
+      });
+    }
+  }
+
+  // Apply saved data on page load
+  applyDataToPage(loadSiteData());
+
+  /* ══ ADMIN SIDE PANEL ══ */
+  let apState = null;
+  const adminToggle = document.getElementById('admin-toggle');
+  const adminPanel = document.getElementById('admin-panel');
+  const adminOverlay = document.getElementById('admin-overlay');
+  const apClose = document.getElementById('ap-close');
+
+  function apOpen() {
+    adminPanel.classList.add('open');
+    adminOverlay.classList.add('open');
+    if (sessionStorage.getItem('kumawat_admin_logged_in') === '1') apShowMain();
+  }
+  function apCloseFn() {
+    adminPanel.classList.remove('open');
+    adminOverlay.classList.remove('open');
+  }
+  adminToggle.addEventListener('click', apOpen);
+  apClose.addEventListener('click', apCloseFn);
+  adminOverlay.addEventListener('click', apCloseFn);
+
+  function apLogin() {
+    const entered = document.getElementById('ap-pass').value;
+    const stored = localStorage.getItem(PASS_KEY) || 'kumawat123';
+    if (entered === stored) {
+      sessionStorage.setItem('kumawat_admin_logged_in', '1');
+      apShowMain();
+    } else {
+      document.getElementById('ap-login-error').style.display = 'block';
+    }
+  }
+  document.getElementById('ap-pass').addEventListener('keydown', e => { if (e.key === 'Enter') apLogin(); });
+
+  function apLogout() {
+    sessionStorage.removeItem('kumawat_admin_logged_in');
+    document.getElementById('ap-main').style.display = 'none';
+    document.getElementById('ap-save-bar').style.display = 'none';
+    document.getElementById('ap-login').style.display = 'block';
+    document.getElementById('ap-pass').value = '';
+  }
+
+  function apShowMain() {
+    document.getElementById('ap-login').style.display = 'none';
+    document.getElementById('ap-main').style.display = 'block';
+    document.getElementById('ap-save-bar').style.display = 'flex';
+    apState = loadSiteData();
+    apRenderAll();
+  }
+
+  // Tabs
+  document.querySelectorAll('.ap-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.ap-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.ap-tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('ap-tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  function apEsc(str) {
+    return (str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function apRenderAll() {
+    document.getElementById('ap-hero-title').value = apState.hero.title;
+    document.getElementById('ap-hero-lead').value = apState.hero.lead;
+    document.getElementById('ap-stat-years').value = apState.stats.years;
+    document.getElementById('ap-stat-students').value = apState.stats.students;
+    document.getElementById('ap-stat-ratio').value = apState.stats.ratio;
+    document.getElementById('ap-contact-whatsapp').value = apState.contact.whatsappNumber;
+    document.getElementById('ap-ct-phone').value = apState.contact.phone;
+    document.getElementById('ap-ct-hours').value = apState.contact.hours;
+    document.getElementById('ap-ct-location').value = apState.contact.location;
+    document.getElementById('ap-ct-classes').value = apState.contact.classes;
+    apRenderBooks();
+    apRenderTestimonials();
+    apRenderFaqs();
+  }
+
+  function apRenderBooks() {
+    const list = document.getElementById('ap-books-list');
+    list.innerHTML = '';
+    if (!apState.books.length) list.innerHTML = '<div class="ap-empty">No books yet.</div>';
+    apState.books.forEach((b, i) => {
+      const card = document.createElement('div');
+      card.className = 'ap-item';
+      card.innerHTML = `
+        <div class="ap-item-head"><span>Book ${i+1}</span><button class="ap-btn ap-btn-danger ap-btn-sm" data-remove="books:${i}">Remove</button></div>
+        <div class="ap-row2">
+          <div class="ap-field"><label>Grade Tag</label><input data-field="grade" value="${apEsc(b.grade)}"></div>
+          <div class="ap-field"><label>Price</label><input data-field="price" value="${apEsc(b.price)}"></div>
+        </div>
+        <div class="ap-field"><label>Title</label><input data-field="title" value="${apEsc(b.title)}"></div>
+        <div class="ap-field"><label>Description</label><input data-field="desc" value="${apEsc(b.desc)}"></div>
+        <div class="ap-field"><label>Cover Text (new line = line break)</label><textarea data-field="coverText">${apEsc(b.coverText)}</textarea></div>
+        <div class="ap-field"><label>Cover Color</label>
+          <div class="ap-swatches">
+            ${COLOR_PRESETS.map(c => `<div class="ap-swatch ${b.color===c.value?'selected':''}" data-color="${c.value}" style="background:${c.value}" title="${c.name}"></div>`).join('')}
+          </div>
+        </div>
+      `;
+      card.querySelectorAll('[data-field]').forEach(inp => {
+        inp.addEventListener('input', () => { apState.books[i][inp.dataset.field] = inp.value; });
+      });
+      card.querySelectorAll('.ap-swatch').forEach(sw => {
+        sw.addEventListener('click', () => { apState.books[i].color = sw.dataset.color; apRenderBooks(); });
+      });
+      card.querySelector('[data-remove]').addEventListener('click', () => { apState.books.splice(i,1); apRenderBooks(); });
+      list.appendChild(card);
+    });
+  }
+  function apAddBook() {
+    apState.books.push({ grade: 'Class X', coverText: 'New Book\nTitle', title: 'New Book Title', desc: 'Description here', price: '₹0', color: COLOR_PRESETS[0].value });
+    apRenderBooks();
+  }
+
+  function apRenderTestimonials() {
+    const list = document.getElementById('ap-testimonials-list');
+    list.innerHTML = '';
+    if (!apState.testimonials.length) list.innerHTML = '<div class="ap-empty">No reviews yet.</div>';
+    apState.testimonials.forEach((t, i) => {
+      const card = document.createElement('div');
+      card.className = 'ap-item';
+      card.innerHTML = `
+        <div class="ap-item-head"><span>Review ${i+1}</span><button class="ap-btn ap-btn-danger ap-btn-sm" data-remove="${i}">Remove</button></div>
+        <div class="ap-row2">
+          <div class="ap-field"><label>Name</label><input data-field="name" value="${apEsc(t.name)}"></div>
+          <div class="ap-field"><label>Meta</label><input data-field="meta" value="${apEsc(t.meta)}"></div>
+        </div>
+        <div class="ap-field"><label>Review Text</label><textarea data-field="text">${apEsc(t.text)}</textarea></div>
+      `;
+      card.querySelectorAll('[data-field]').forEach(inp => {
+        inp.addEventListener('input', () => { apState.testimonials[i][inp.dataset.field] = inp.value; });
+      });
+      card.querySelector('[data-remove]').addEventListener('click', () => { apState.testimonials.splice(i,1); apRenderTestimonials(); });
+      list.appendChild(card);
+    });
+  }
+  function apAddTestimonial() {
+    apState.testimonials.push({ name: 'Parent Name', meta: 'Parent, Class X student', text: 'Write the review here...' });
+    apRenderTestimonials();
+  }
+
+  function apRenderFaqs() {
+    const list = document.getElementById('ap-faqs-list');
+    list.innerHTML = '';
+    if (!apState.faqs.length) list.innerHTML = '<div class="ap-empty">No FAQs yet.</div>';
+    apState.faqs.forEach((f, i) => {
+      const card = document.createElement('div');
+      card.className = 'ap-item';
+      card.innerHTML = `
+        <div class="ap-item-head"><span>FAQ ${i+1}</span><button class="ap-btn ap-btn-danger ap-btn-sm" data-remove="${i}">Remove</button></div>
+        <div class="ap-field"><label>Question</label><input data-field="q" value="${apEsc(f.q)}"></div>
+        <div class="ap-field"><label>Answer</label><textarea data-field="a">${apEsc(f.a)}</textarea></div>
+      `;
+      card.querySelectorAll('[data-field]').forEach(inp => {
+        inp.addEventListener('input', () => { apState.faqs[i][inp.dataset.field] = inp.value; });
+      });
+      card.querySelector('[data-remove]').addEventListener('click', () => { apState.faqs.splice(i,1); apRenderFaqs(); });
+      list.appendChild(card);
+    });
+  }
+  function apAddFaq() {
+    apState.faqs.push({ q: 'New question?', a: 'Answer goes here.' });
+    apRenderFaqs();
+  }
+
+  function apShowToast(msg) {
+    const t = document.getElementById('ap-toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  function apSaveAll() {
+    apState.hero.title = document.getElementById('ap-hero-title').value;
+    apState.hero.lead = document.getElementById('ap-hero-lead').value;
+    apState.stats.years = document.getElementById('ap-stat-years').value;
+    apState.stats.students = document.getElementById('ap-stat-students').value;
+    apState.stats.ratio = document.getElementById('ap-stat-ratio').value;
+    apState.contact.whatsappNumber = document.getElementById('ap-contact-whatsapp').value;
+    apState.contact.phone = document.getElementById('ap-ct-phone').value;
+    apState.contact.hours = document.getElementById('ap-ct-hours').value;
+    apState.contact.location = document.getElementById('ap-ct-location').value;
+    apState.contact.classes = document.getElementById('ap-ct-classes').value;
+
+    localStorage.setItem(STORE_KEY, JSON.stringify(apState));
+    applyDataToPage(apState);
+    apShowToast('✅ Saved & applied!');
+    document.getElementById('ap-status').textContent = 'Saved: ' + new Date().toLocaleTimeString();
+  }
+
+  function apResetAll() {
+    if (!confirm('Reset all content to default? This cannot be undone.')) return;
+    localStorage.removeItem(STORE_KEY);
+    apState = loadSiteData();
+    apRenderAll();
+    applyDataToPage(apState);
+    apShowToast('Content reset to default.');
+  }
+
+  function apChangePassword() {
+    const np = document.getElementById('ap-new-pass').value;
+    const cp = document.getElementById('ap-confirm-pass').value;
+    const msg = document.getElementById('ap-pass-msg');
+    if (!np || np.length < 4) { msg.textContent = 'Min 4 characters.'; msg.style.color = '#dc2626'; return; }
+    if (np !== cp) { msg.textContent = 'Passwords do not match.'; msg.style.color = '#dc2626'; return; }
+    localStorage.setItem(PASS_KEY, np);
+    msg.textContent = 'Updated!'; msg.style.color = '#16a34a';
+    document.getElementById('ap-new-pass').value = '';
+    document.getElementById('ap-confirm-pass').value = '';
+  }
+
+  function apExportData() {
+    apSaveAll();
+    const blob = new Blob([JSON.stringify(apState, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'kumawat-site-backup.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+  document.getElementById('ap-import-file').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const imported = JSON.parse(reader.result);
+        localStorage.setItem(STORE_KEY, JSON.stringify(imported));
+        apState = loadSiteData();
+        apRenderAll();
+        applyDataToPage(apState);
+        apShowToast('✅ Backup imported!');
+      } catch (err) {
+        apShowToast('❌ Invalid file.');
+      }
+    };
+    reader.readAsText(file);
+  });
+</script>
+
+</body>
+</html>
